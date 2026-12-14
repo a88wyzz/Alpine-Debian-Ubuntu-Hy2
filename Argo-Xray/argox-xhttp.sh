@@ -165,7 +165,7 @@ name="argox"
 description="ArgoX - Cloudflared + Xray"
 
 command="/usr/local/cloudflare/cloudflared"
-command_args="tunnel --config /usr/local/cloudflare/config.yaml run ${name}"
+command_args="tunnel --edge-ip-version 4 --config /usr/local/cloudflare/config.yaml run ${name}"
 pidfile="/run/${RC_SVCNAME}.pid"
 command_background=true
 
