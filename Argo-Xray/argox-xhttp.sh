@@ -204,7 +204,7 @@ After=network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/local/cloudflare/cloudflared tunnel --config /usr/local/cloudflare/config.yaml run ${name}
+ExecStart=/usr/local/cloudflare/cloudflared tunnel --edge-ip-version 4 --config /usr/local/cloudflare/config.yaml run ${name}
 WorkingDirectory=/usr/local/cloudflare
 Restart=always
 RestartSec=3
