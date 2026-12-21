@@ -242,6 +242,33 @@ EOF
     show_info
 }
 
+# 更新
+update_hy2() {
+    if [ ! -f "$BIN" ]; then
+        echo -e "${RED}❌ 请先安装 Hysteria2${NC}"; return
+    fi
+
+    OLD_VER=$($BIN version 2>/dev/null | grep -i "^Version:" | awk '{print $2}' || echo "未知")
+    echo -e "当前版本: ${YELLOW}$OLD_VER${NC}"
+
+    ARCH=$(uname -m)
+    case "$ARCH" in
+        x86_64) FILE="hysteria-linux-amd64" ;;
+        aarch64) FILE="hysteria-linux-arm64" ;;
+        *) echo -e "${RED}❌ 不支持的架构${NC}"; return ;;
+    esac
+
+    echo -e "${YELLOW}▶ 正在下载最新 Hysteria2...${NC}"
+    TMP_BIN="${BIN}.tmp"
+    curl -L -o "$TMP_BIN" "https://download.hysteria.network/app/latest/$FILE"
+    chmod +x "$TMP_BIN"
+    mv -f "$TMP_BIN" "$BIN"
+
+    NEW_VER=$($BIN version 2>/dev/null | grep -i "^Version:" | awk '{print $2}' || echo "未知")
+    restart_service
+    echo -e "${GREEN}✅ Hysteria2 更新完成，当前版本: ${YELLOW}$NEW_VER${NC}"
+}
+
 # 卸载
 uninstall_hy2() {
     echo -e "${YELLOW}▶ 正在卸载...${NC}"
@@ -287,9 +314,10 @@ while true; do
     echo -e " ${CYAN}[3]${NC} 更改监听端口"
     echo -e " ${CYAN}[4]${NC} 重启服务"
     echo -e " ${CYAN}[5]${NC} 卸载 Hysteria2"
+    echo -e " ${CYAN}[6]${NC} 更新 Hysteria2"
     echo -e " ${CYAN}[0]${NC} 退出脚本"
     echo -e "${GREEN}===============================================${NC}"
-    echo -ne "请输入数字选择 [0-5]: "
+    echo -ne "请输入数字选择 [0-6]: "
     read choice
 
     case $choice in
@@ -298,6 +326,7 @@ while true; do
         3) change_port ;;
         4) restart_service && echo -e "${GREEN}服务已重启${NC}" ;;
         5) uninstall_hy2 ;;
+        6) update_hy2 ;;
         0) exit 0 ;;
         *) echo -e "${RED}无效输入，请重新选择${NC}"; sleep 1 ;;
     esac
@@ -306,3 +335,4 @@ while true; do
     read -n 1 -s -r
     clear
 done
+```[cite: 1]
