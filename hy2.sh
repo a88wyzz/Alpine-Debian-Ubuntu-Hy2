@@ -313,8 +313,8 @@ while true; do
     echo -e " ${CYAN}[2]${NC} 查看配置节点链接"
     echo -e " ${CYAN}[3]${NC} 更改监听端口"
     echo -e " ${CYAN}[4]${NC} 重启服务"
-    echo -e " ${CYAN}[5]${NC} 卸载 Hysteria2"
-    echo -e " ${CYAN}[6]${NC} 更新 Hysteria2"
+    echo -e " ${CYAN}[5]${NC} 更新 Hysteria2"
+    echo -e " ${CYAN}[6]${NC} 卸载 Hysteria2"
     echo -e " ${CYAN}[0]${NC} 退出脚本"
     echo -e "${GREEN}===============================================${NC}"
     echo -ne "请输入数字选择 [0-6]: "
@@ -325,8 +325,8 @@ while true; do
         2) show_info ;;
         3) change_port ;;
         4) restart_service && echo -e "${GREEN}服务已重启${NC}" ;;
-        5) uninstall_hy2 ;;
-        6) update_hy2 ;;
+        5) update_hy2 ;;
+        6) uninstall_hy2 ;;
         0) exit 0 ;;
         *) echo -e "${RED}无效输入，请重新选择${NC}"; sleep 1 ;;
     esac
